@@ -774,15 +774,14 @@ impl syn::parse::Parse for Expr {
     fn parse(input: syn::parse::ParseStream) -> syn::Result<Self> {
         let lookahead = input.lookahead1();
 
-        let lhs;
-        if lookahead.peek(syn::token::Paren) {
+        let lhs = if lookahead.peek(syn::token::Paren) {
             let content;
             syn::parenthesized!(content in input);
             let expr = content.parse::<Expr>()?;
             if input.is_empty() {
                 return Ok(expr);
             }
-            lhs = expr;
+            expr
         // } else if lookahead.peek(syn::LitFloat) {
         //     let lit = input.parse::<syn::LitFloat>()?;
         //     let value = lit.base10_parse::<f64>()?;
@@ -790,7 +789,7 @@ impl syn::parse::Parse for Expr {
         //     if input.is_empty() {
         //         return Ok(expr);
         //     }
-        //     lhs = expr;
+        //     expr
         } else if lookahead.peek(syn::LitInt) {
             let lit = input.parse::<syn::LitInt>()?;
             let value = lit.base10_parse::<f64>()?;
@@ -798,19 +797,19 @@ impl syn::parse::Parse for Expr {
             if input.is_empty() {
                 return Ok(expr);
             }
-            lhs = expr;
+            expr
         } else if lookahead.peek(syn::Ident) {
             let ident = input.parse::<syn::Ident>()?;
             let expr = Expr::Var(ident.to_string());
             if input.is_empty() {
                 return Ok(expr);
             }
-            lhs = expr;
+            expr
         } else {
             let unop = input.parse::<UnOp>()?;
 
             return Self::parse_with_unop(unop, input);
-        }
+        };
 
         let binop = input.parse::<BinOp>()?;
 
@@ -822,8 +821,7 @@ impl Expr {
     fn parse_with_unop(op: UnOp, input: syn::parse::ParseStream) -> syn::Result<Self> {
         let lookahead = input.lookahead1();
 
-        let lhs;
-        if lookahead.peek(syn::token::Paren) {
+        let lhs = if lookahead.peek(syn::token::Paren) {
             let content;
             syn::parenthesized!(content in input);
             let expr = Expr::UnOp {
@@ -833,7 +831,7 @@ impl Expr {
             if input.is_empty() {
                 return Ok(expr);
             }
-            lhs = expr;
+            expr
         } else if lookahead.peek(syn::LitFloat) {
             let lit = input.parse::<syn::LitFloat>()?;
             let value = lit.base10_parse::<f64>()?;
@@ -844,7 +842,7 @@ impl Expr {
             if input.is_empty() {
                 return Ok(expr);
             }
-            lhs = expr;
+            expr
         } else if lookahead.peek(syn::LitInt) {
             let lit = input.parse::<syn::LitInt>()?;
             let value = lit.base10_parse::<f64>()?;
@@ -855,7 +853,7 @@ impl Expr {
             if input.is_empty() {
                 return Ok(expr);
             }
-            lhs = expr;
+            expr
         } else if lookahead.peek(syn::Ident) {
             let ident = input.parse::<syn::Ident>()?;
             let expr = Expr::UnOp {
@@ -865,10 +863,10 @@ impl Expr {
             if input.is_empty() {
                 return Ok(expr);
             }
-            lhs = expr;
+            expr
         } else {
             return Err(lookahead.error());
-        }
+        };
 
         let op = input.parse::<BinOp>()?;
 
@@ -1004,7 +1002,7 @@ impl App for DemoApp {
                     ui.add_space(16.0);
                 }
 
-                egui::widgets::global_theme_preference_switch(ui);
+                egui::widgets::global_theme_preference_buttons(ui);
 
                 if ui.button("Clear All").clicked() {
                     self.snarl = Snarl::default();
@@ -1022,7 +1020,7 @@ impl App for DemoApp {
             egui::ScrollArea::vertical().show(ui, |ui| {
                 ui.strong("Selected nodes");
 
-                let selected = get_selected_nodes(Id::new("snarl-demo"), ui.ctx());
+                let selected = get_selected_nodes(Id::unique("snarl-demo"), ui.ctx());
 
                 let mut selected = selected
                     .into_iter()
@@ -1052,7 +1050,7 @@ impl App for DemoApp {
 
         egui::CentralPanel::default().show(ui, |ui| {
             SnarlWidget::new()
-                .id(Id::new("snarl-demo"))
+                .id(Id::unique("snarl-demo"))
                 .style(self.style)
                 .show(&mut self.snarl, &mut DemoViewer, ui);
         });

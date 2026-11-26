@@ -1,5 +1,3 @@
-use core::f32;
-
 use ahash::HashMap;
 use egui::{Context, Id, Pos2, Rect, Shape, Stroke, Ui, cache::CacheTrait, pos2};
 
@@ -1223,12 +1221,10 @@ fn hit_wire_axis_aligned(
 
     // Check all straight segments first
     // Number of segments is number of turns + 1
-    for i in 0..aawire.turns + 1 {
-        let (start, end) = aawire.segments[i];
-
+    for (start, end) in &aawire.segments[0..=aawire.turns] {
         // Segments are always axis aligned
         // So we can use AABB for checking
-        if Rect::from_two_pos(start, end)
+        if Rect::from_two_pos(*start, *end)
             .expand(hit_threshold)
             .contains(pos)
         {
