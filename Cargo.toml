@@ -4,7 +4,7 @@ members = ["demo"]
 resolver = "3"
 
 [workspace.package]
-rust-version = "1.92"
+rust-version = "1.95"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 documentation = "https://docs.rs/egui-snarl"
@@ -18,8 +18,8 @@ syn = { version = "3" }
 serde = { version = "1" }
 serde_json = { version = "1" }
 
-egui-probe = { version = "0.14" }
-egui-scale = { version = "0.7" }
+egui-probe = { version = "0.14.0" }
+egui-scale = { version = "0.7.0" }
 wasm-bindgen-futures = "0.4"
 web-sys = "0.3.103"
 
