@@ -4,16 +4,16 @@ members = ["demo"]
 resolver = "3"
 
 [workspace.package]
-rust-version = "1.92"
+rust-version = "1.95"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 documentation = "https://docs.rs/egui-snarl"
 repository = "https://github.com/zakarumych/egui-snarl"
 
 [workspace.dependencies]
-egui = { version = "0.37" }
-eframe = { version = "0.37" }
-egui_extras = { version = "0.37" }
+egui = { version = "0.38" }
+eframe = { version = "0.38" }
+egui_extras = { version = "0.38" }
 syn = { version = "3" }
 serde = { version = "1" }
 serde_json = { version = "1" }
@@ -61,3 +61,7 @@ wasm-bindgen-futures.workspace = true
 [[example]]
 name = "demo"
 required-features = ["serde", "egui-probe"]
+
+# Drop once egui-scale releases its egui 0.38 update.
+[patch.crates-io]
+egui-scale = { git = "https://github.com/dhyoprd/egui-scale", rev = "4a3f38e18f6af507fbb807ba52634a295298fa54" }
