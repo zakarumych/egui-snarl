@@ -18,14 +18,14 @@ syn = { version = "3" }
 serde = { version = "1" }
 serde_json = { version = "1" }
 
-egui-probe = { version = "0.14" }
-egui-scale = { version = "0.7" }
+egui-probe = { version = "0.15" }
+egui-scale = { version = "0.8" }
 wasm-bindgen-futures = "0.4"
 web-sys = "0.3.103"
 
 [package]
 name = "egui-snarl"
-version = "0.13.0"
+version = "0.14.0"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
@@ -40,11 +40,11 @@ categories = ["gui", "visualization"]
 serde = ["dep:serde", "egui/serde", "slab/serde"]
 
 [dependencies]
-ahash = { version = "0.8.12", default-features = false }
+ahash = { version = "0.8", default-features = false }
 egui.workspace = true
 slab = { version = "0.4" }
 serde = { workspace = true, features = ["derive"], optional = true }
-smallvec = { version = "1.15", features = ["const_new"] }
+smallvec = { version = "1.16", features = ["const_new"] }
 
 egui-probe = { workspace = true, features = ["derive"], optional = true }
 egui-scale.workspace = true
@@ -61,7 +61,3 @@ wasm-bindgen-futures.workspace = true
 [[example]]
 name = "demo"
 required-features = ["serde", "egui-probe"]
-
-# Drop once egui-scale releases its egui 0.38 update.
-[patch.crates-io]
-egui-scale = { git = "https://github.com/dhyoprd/egui-scale", rev = "4a3f38e18f6af507fbb807ba52634a295298fa54" }
